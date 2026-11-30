@@ -12,30 +12,25 @@ TOLERANCE = 1e-10
 
 def matrix_rank(matrix, tolerance=TOLERANCE):
     """Return the number of linearly independent rows using elimination."""
-    # Work on a copy so the original matrix stays unchanged.
     rows = [row[:] for row in matrix]
     row_count = len(rows)
     column_count = len(rows[0])
 
-    # Each pivot identifies another independent row.
     pivot_row = 0
 
     for column in range(column_count):
-        # Find a non-zero pivot in this column.
         pivot = None
+
         for candidate_row in range(pivot_row, row_count):
             if abs(rows[candidate_row][column]) > tolerance:
                 pivot = candidate_row
                 break
 
-        # No pivot in this column means it adds no new independent row.
         if pivot is None:
             continue
 
-        # Move the pivot row into the current pivot position.
-        rows[pivot_row], rows[pivot] = rows[pivot], rows[pivot_row]
+        rows[pivot_row], rows[pivot] = rows[pivot], rows[pivot]
 
-        # Use row operations to make values below this pivot zero.
         pivot_value = rows[pivot_row][column]
 
         for current_row in range(pivot_row + 1, row_count):
@@ -51,7 +46,6 @@ def matrix_rank(matrix, tolerance=TOLERANCE):
         if pivot_row == row_count:
             break
 
-    # The number of pivots found is the rank.
     return pivot_row
 
 
