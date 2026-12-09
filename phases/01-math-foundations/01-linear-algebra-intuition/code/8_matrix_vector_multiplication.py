@@ -9,10 +9,14 @@ def matrix_vector_multiply(matrix, vector):
     number_of_columns = len(matrix[0])
 
     if any(len(row) != number_of_columns for row in matrix):
-        raise ValueError("Every matrix row must have the same number of columns.")
+        raise ValueError(
+            "Every matrix row must have the same number of columns."
+        )
 
     if number_of_columns != len(vector):
-        raise ValueError("The matrix columns must match the vector components.")
+        raise ValueError(
+            "The matrix columns must match the vector components."
+        )
 
     result = []
 
@@ -33,8 +37,8 @@ if __name__ == "__main__":
         [2, 0],
         [0, 3],
     ]
-
     original_vector = [1, 1]
+
     transformed_vector = matrix_vector_multiply(
         scaling_matrix,
         original_vector,
